@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartTask – To-Do App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-icon"><i class="fas fa-check-double"></i></div>
+        <div>
+          <h1 class="brand-name">SmartTask</h1>
+          <p class="brand-sub">Get things done, beautifully.</p>
+        </div>
+      </div>
+      <div class="header-date">
+        <i class="fas fa-calendar-day"></i>
+        <span id="currentDate"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <!-- Stats -->
+      <div class="stats-card glass-card">
+        <h3 class="card-label"><i class="fas fa-chart-bar"></i> Overview</h3>
+        <div class="stats-grid">
+          <div class="stat-item total">
+            <span class="stat-value" id="totalCount">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat-item done">
+            <span class="stat-value" id="doneCount">0</span>
+            <span class="stat-label">Done</span>
+          </div>
+          <div class="stat-item pending">
+            <span class="stat-value" id="pendingCount">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+        <div class="progress-section">
+          <div class="progress-label">
+            <span>Progress</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-card glass-card">
+        <h3 class="card-label"><i class="fas fa-filter"></i> Filter</h3>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">
+            <i class="fas fa-list"></i> All Tasks
+          </button>
+          <button class="filter-btn" data-filter="pending">
+            <i class="fas fa-clock"></i> Pending
+          </button>
+          <button class="filter-btn" data-filter="completed">
+            <i class="fas fa-check-circle"></i> Completed
+          </button>
+        </div>
+        <div class="priority-filters">
+          <h4>By Priority</h4>
+          <div class="priority-btns">
+            <button class="pri-btn active" data-priority="all">All</button>
+            <button class="pri-btn high" data-priority="high">High</button>
+            <button class="pri-btn medium" data-priority="medium">Medium</button>
+            <button class="pri-btn low" data-priority="low">Low</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clear All -->
+      <button class="clear-btn" id="clearAllBtn">
+        <i class="fas fa-trash-alt"></i> Clear All Tasks
+      </button>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <section class="tasks-section">
+      <!-- Search -->
+      <div class="search-wrapper">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search tasks..." />
+          <button class="search-clear" id="searchClear"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="task-count-badge" id="taskCountBadge">0 tasks</div>
+      </div>
+
+      <!-- Task List -->
+      <div id="taskList" class="task-list"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon"><i class="fas fa-clipboard-list"></i></div>
+        <h3>No tasks found</h3>
+        <p>Add a new task using the button below or change your filters.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── FLOATING ADD BUTTON ── -->
+  <button class="fab" id="fabBtn" title="Add New Task">
+    <i class="fas fa-plus" id="fabIcon"></i>
+  </button>
+
+  <!-- ── ADD/EDIT TASK MODAL ── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal glass-card" id="taskModal">
+      <div class="modal-header">
+        <h2 id="modalTitle"><i class="fas fa-plus-circle"></i> New Task</h2>
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label><i class="fas fa-tag"></i> Task Title *</label>
+          <input type="text" id="taskTitle" placeholder="What needs to be done?" maxlength="100" />
+          <div class="char-count"><span id="charCount">0</span>/100</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-calendar"></i> Due Date</label>
+            <input type="date" id="taskDate" />
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-flag"></i> Priority</label>
+            <select id="taskPriority">
+              <option value="low">🟢 Low</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-sticky-note"></i> Notes (optional)</label>
+          <textarea id="taskNotes" rows="3" placeholder="Add any extra details..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" id="cancelBtn">Cancel</button>
+          <button class="btn-save" id="saveBtn"><i class="fas fa-check"></i> Save Task</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONFIRM DELETE MODAL ── -->
+  <div class="modal-overlay" id="confirmOverlay">
+    <div class="modal glass-card confirm-modal">
+      <div class="confirm-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <h3>Delete Task?</h3>
+      <p>This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="confirmCancel">Cancel</button>
+        <button class="btn-delete" id="confirmDelete"><i class="fas fa-trash"></i> Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

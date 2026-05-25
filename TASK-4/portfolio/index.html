@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jashwanth | Frontend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-circle"></div>
+      <p class="loader-text">Loading...</p>
+    </div>
+  </div>
+
+  <!-- Back To Top -->
+  <button id="backToTop" class="back-to-top" title="Back to Top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>Jash<span class="logo-slash">/</span><span class="logo-bracket">&gt;</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span> Available for Work
+      </div>
+      <div class="hero-avatar reveal">
+        <div class="avatar-ring">
+          <div class="avatar-img">J</div>
+        </div>
+        <div class="avatar-status"></div>
+      </div>
+      <h1 class="hero-name reveal">
+        Hi, I'm <span class="gradient-text">Jashwanth</span>
+      </h1>
+      <div class="hero-typed reveal">
+        <span id="typedText"></span><span class="cursor">|</span>
+      </div>
+      <p class="hero-desc reveal">
+        Passionate about crafting beautiful, performant web experiences that delight users and drive results. I turn ideas into elegant digital solutions.
+      </p>
+      <div class="hero-cta reveal">
+        <a href="#contact" class="btn btn-primary">
+          <i class="fas fa-paper-plane"></i> Hire Me
+        </a>
+        <a href="#" class="btn btn-outline" download>
+          <i class="fas fa-download"></i> Download Resume
+        </a>
+      </div>
+      <div class="hero-socials reveal">
+        <a href="#" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about" class="about section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Who I Am</span>
+        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+        <p class="section-subtitle">A brief introduction to my journey and passion</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-image reveal">
+          <div class="about-img-wrapper">
+            <div class="about-img-placeholder">
+              <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="about-img-badge">
+              <i class="fas fa-code"></i> Dev
+            </div>
+          </div>
+        </div>
+        <div class="about-content reveal">
+          <h3>Frontend Developer & UI Designer</h3>
+          <p>
+            I'm Jashwanth, a passionate frontend developer with a love for creating visually stunning and highly functional web applications. I specialize in crafting seamless user experiences using modern web technologies.
+          </p>
+          <p>
+            Currently pursuing my education in Computer Science, I dedicate my time to building projects that solve real-world problems while pushing the boundaries of design and interactivity.
+          </p>
+          <div class="about-edu">
+            <h4><i class="fas fa-graduation-cap"></i> Education</h4>
+            <div class="edu-item">
+              <div class="edu-year">2025 – Present</div>
+              <div class="edu-detail">
+                <strong>B.Tech in Computer Science</strong>
+                <span>BVRIT, Medak</span>
+              </div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-year">2022 – 2025</div>
+              <div class="edu-detail">
+                <strong>POLYTECHNIC</strong>
+                <span>SBTET</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-stats">
+            <div class="stat-card">
+              <span class="stat-num" data-count="15">0</span>+
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-count="6">0</span>+
+              <span class="stat-label">Technologies</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-count="2">0</span>+
+              <span class="stat-label">Years Coding</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-count="100">0</span>%
+              <span class="stat-label">Dedication</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <section id="skills" class="skills section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">What I Know</span>
+        <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+        <p class="section-subtitle">Technologies and tools I work with</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal" data-delay="0">
+          <div class="skill-icon" style="--icon-color: #e34f26;"><i class="fab fa-html5"></i></div>
+          <h3>HTML5</h3>
+          <p>Semantic markup, accessibility, modern web standards</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+          <span class="skill-percent">95%</span>
+        </div>
+        <div class="skill-card reveal" data-delay="100">
+          <div class="skill-icon" style="--icon-color: #1572b6;"><i class="fab fa-css3-alt"></i></div>
+          <h3>CSS3</h3>
+          <p>Animations, Flexbox, Grid, responsive design</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+          <span class="skill-percent">90%</span>
+        </div>
+        <div class="skill-card reveal" data-delay="200">
+          <div class="skill-icon" style="--icon-color: #f7df1e;"><i class="fab fa-js"></i></div>
+          <h3>JavaScript</h3>
+          <p>ES6+, DOM, async/await, APIs</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+          <span class="skill-percent">85%</span>
+        </div>
+        <div class="skill-card reveal" data-delay="300">
+          <div class="skill-icon" style="--icon-color: #61dafb;"><i class="fab fa-react"></i></div>
+          <h3>React</h3>
+          <p>Hooks, components, state management</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          <span class="skill-percent">75%</span>
+        </div>
+        <div class="skill-card reveal" data-delay="400">
+          <div class="skill-icon" style="--icon-color: #f05032;"><i class="fab fa-github"></i></div>
+          <h3>GitHub</h3>
+          <p>Version control, collaboration, CI/CD</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          <span class="skill-percent">80%</span>
+        </div>
+        <div class="skill-card reveal" data-delay="500">
+          <div class="skill-icon" style="--icon-color: #00c9a7;"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Responsive Design</h3>
+          <p>Mobile-first, cross-browser, adaptive layouts</p>
+          <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+          <span class="skill-percent">92%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects" class="projects section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">My Work</span>
+        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+        <p class="section-subtitle">Handpicked projects showcasing my best work</p>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card reveal" data-delay="0">
+          <div class="project-img">
+            <div class="project-img-placeholder" style="--proj-color: #6c63ff;">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="#" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Live</a>
+              <a href="#" class="overlay-btn outline"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            <h3>Locall App</h3>
+            <p>A community-driven local services discovery platform connecting users with nearby service providers.</p>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-delay="100">
+          <div class="project-img">
+            <div class="project-img-placeholder" style="--proj-color: #00c9a7;">
+              <i class="fas fa-question-circle"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="#" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Live</a>
+              <a href="#" class="overlay-btn outline"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            <h3>Quiz App</h3>
+            <p>Interactive quiz application with multiple categories, timer, score tracking and leaderboard.</p>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-delay="200">
+          <div class="project-img">
+            <div class="project-img-placeholder" style="--proj-color: #ff6584;">
+              <i class="fas fa-cloud-sun"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="#" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Live</a>
+              <a href="#" class="overlay-btn outline"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>API</span><span>CSS</span><span>JS</span></div>
+            <h3>Weather App</h3>
+            <p>Real-time weather app with geolocation, 5-day forecast, and beautiful animated weather icons.</p>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-delay="300">
+          <div class="project-img">
+            <div class="project-img-placeholder" style="--proj-color: #f59e0b;">
+              <i class="fas fa-tasks"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="#" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Live</a>
+              <a href="#" class="overlay-btn outline"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>HTML</span><span>CSS</span><span>LocalStorage</span></div>
+            <h3>To-Do App</h3>
+            <p>Smart task management app with priorities, due dates, filters and persistent local storage.</p>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-delay="400">
+          <div class="project-img">
+            <div class="project-img-placeholder" style="--proj-color: #8b5cf6;">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="#" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Live</a>
+              <a href="#" class="overlay-btn outline"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            <h3>Portfolio Website</h3>
+            <p>Personal developer portfolio with glassmorphism design, animations, and dark/light mode.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RESUME ========== -->
+  <section id="resume" class="resume section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Experience</span>
+        <h2 class="section-title">My <span class="gradient-text">Resume</span></h2>
+      </div>
+      <div class="resume-timeline reveal">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2025 – Present</span>
+            <h3>Frontend Intern</h3>
+            <p>Working on building responsive UIs, implementing pixel-perfect designs, and collaborating with cross-functional teams.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2024</span>
+            <h3>Freelance Developer</h3>
+            <p>Delivered multiple web projects for clients including business landing pages and personal portfolios.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023</span>
+            <h3>Started Coding Journey</h3>
+            <p>Began learning web development through online courses, tutorials, and building personal projects.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact" class="contact section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Contact <span class="gradient-text">Me</span></h2>
+        <p class="section-subtitle">Have a project in mind? Let's talk!</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Let's Work Together</h3>
+          <p>I'm always open to new opportunities, collaborations, or just a friendly chat about tech and design.</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <span>Email</span>
+                <a href="mailto:jashwanth@email.com">jashwanth@email.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <span>Location</span>
+                <a href="#">Hyderabad, Telangana, India</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-socials">
+            <a href="#" class="social-link large"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link large"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link large"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="contact-form-wrapper reveal">
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" placeholder="John Doe" required />
+              </div>
+              <div class="form-group">
+                <label>Your Email</label>
+                <input type="email" placeholder="john@example.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" placeholder="Project Inquiry" required />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea rows="5" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-bracket">&lt;</span>Jash<span class="logo-slash">/</span><span class="logo-bracket">&gt;</span>
+        </div>
+        <p class="footer-copy">© 2026 Jashwanth. Crafted with <i class="fas fa-heart" style="color:#ff6584;"></i> & lots of ☕</p>
+        <div class="footer-socials">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
